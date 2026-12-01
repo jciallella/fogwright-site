@@ -113,13 +113,14 @@
   <div class="wrap">
     <h2 id="land-title">Let the land boost your towers</h2>
     <p class="lede lede-wide">Towers care what grows beside them: most reach further next to Forest and fire faster next to Water. Each match deals the Archer, two special towers and one kind of trap, so no two isles play alike.</p>
+    <p class="hint">Tap or hover over any tower to see what it does.</p>
     <ul class="kit" aria-label="Towers">
-      <li><img data-full="assets/lg/kit-archer.webp" src="assets/kit/archer.webp" alt="" loading="lazy"><span>Archer</span></li>
-      <li><img data-full="assets/lg/kit-ballista.webp" src="assets/kit/ballista.webp" alt="" loading="lazy"><span>Ballista</span></li>
-      <li><img data-full="assets/lg/kit-cannon.webp" src="assets/kit/cannon.webp" alt="" loading="lazy"><span>Cannon</span></li>
-      <li><img data-full="assets/lg/kit-flame.webp" src="assets/kit/flame.webp" alt="" loading="lazy"><span>Flame Tower</span></li>
-      <li><img data-full="assets/lg/kit-frost.webp" src="assets/kit/frost.webp" alt="" loading="lazy"><span>Frost Tower</span></li>
-      <li><img data-full="assets/lg/kit-mage.webp" src="assets/kit/mage.webp" alt="" loading="lazy"><span>Storm Tower</span></li>
+      <li tabindex="0"><img data-full="assets/lg/kit-archer.webp" src="assets/kit/archer.webp" alt="" loading="lazy"><span>Archer</span><p class="tip" role="tooltip">Fast arrows at one enemy, in every direction. The tower every match starts with.</p></li>
+      <li tabindex="0"><img data-full="assets/lg/kit-ballista.webp" src="assets/kit/ballista.webp" alt="" loading="lazy"><span>Ballista</span><p class="tip" role="tooltip">One bolt that pierces every enemy in a straight line. The longest reach, a lighter hit.</p></li>
+      <li tabindex="0"><img data-full="assets/lg/kit-cannon.webp" src="assets/kit/cannon.webp" alt="" loading="lazy"><span>Cannon</span><p class="tip" role="tooltip">A slow lobbed shell that bursts and hurts everything near the blast.</p></li>
+      <li tabindex="0"><img data-full="assets/lg/kit-flame.webp" src="assets/kit/flame.webp" alt="" loading="lazy"><span>Flame Tower</span><p class="tip" role="tooltip">A short cone of fire that burns every enemy in front of it.</p></li>
+      <li tabindex="0"><img data-full="assets/lg/kit-frost.webp" src="assets/kit/frost.webp" alt="" loading="lazy"><span>Frost Tower</span><p class="tip" role="tooltip">An icy pulse that slows every enemy around it. Loves Water, dislikes Forest.</p></li>
+      <li tabindex="0"><img data-full="assets/lg/kit-mage.webp" src="assets/kit/mage.webp" alt="" loading="lazy"><span>Storm Tower</span><p class="tip" role="tooltip">Lightning that jumps from its target to two more enemies.</p></li>
     </ul>
     <div class="rules-row">
       <div class="rule">
@@ -190,8 +191,11 @@
 <section class="more" aria-labelledby="more-title">
   <div class="wrap">
     <div class="more-layout">
-      <figure class="camp">
-        <img data-full="assets/lg/camp.webp" src="assets/camp.webp" alt="A campfire in a forest clearing, one of the stops along the Seven Roads" loading="lazy" width="720" height="900">
+      <figure class="camp stops" id="stops">
+        <!-- one <img> per stop; the slideshow, its tracker and the name under it build themselves from this list -->
+        <div class="stops-frame">
+          <img src="assets/camp.webp" data-name="Campfire" alt="A campfire in a forest clearing, one of the stops along the Seven Roads" loading="lazy" width="720" height="900">
+        </div>
         <figcaption>Campfires, Gambler's Dens, Trading Posts and Relic Altars wait between the battles of every road.</figcaption>
       </figure>
       <div class="more-right">
@@ -506,6 +510,84 @@
     if (e.key === 'ArrowRight' && list.length > 1) show(at + 1);
     if (e.key === 'ArrowLeft' && list.length > 1) show(at - 1);
   });
+}
+</script>
+<script>
+{
+  // the stops slideshow: pictures cross-fade, a row of small bars tracks them, a tap on the picture stops or restarts it
+  const fig = document.getElementById('stops');
+  const frame = fig && fig.querySelector('.stops-frame');
+  const slides = frame ? [...frame.querySelectorAll('img')] : [];
+  if (slides.length > 1) {
+    const HOLD = 5200;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let at = 0, stopped = still, seen = true, t0 = 0, spent = 0, raf = 0;
+    fig.classList.add('live');
+    const name = document.createElement('p');
+    name.className = 'stops-name';
+    frame.appendChild(name);
+    const state = document.createElement('span');
+    state.className = 'stops-state';
+    state.setAttribute('aria-hidden', 'true');
+    frame.appendChild(state);
+    const bar = document.createElement('div');
+    bar.className = 'stops-track';
+    const ticks = slides.map((s, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Show ' + (s.dataset.name || 'picture ' + (i + 1)));
+      b.innerHTML = '<i></i>';
+      b.addEventListener('click', () => { go(i); stop(true); });
+      bar.appendChild(b);
+      return b;
+    });
+    frame.after(bar);
+    frame.tabIndex = 0;
+    frame.setAttribute('role', 'button');
+    const label = () => frame.setAttribute('aria-label', (stopped ? 'Start' : 'Stop') + ' the slideshow. Showing ' + (slides[at].dataset.name || ''));
+    function paint(p) {
+      ticks.forEach((b, i) => { b.firstChild.style.transform = 'scaleX(' + (i < at ? 1 : i === at ? p : 0) + ')'; });
+    }
+    function go(i) {
+      at = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle('on', k === at));
+      ticks.forEach((b, k) => b.classList.toggle('on', k === at));
+      name.textContent = slides[at].dataset.name || '';
+      spent = 0; t0 = performance.now();
+      paint(stopped ? 1 : 0); label();
+    }
+    function tick(now) {
+      raf = 0;
+      if (stopped || !seen) return;
+      const p = (spent + now - t0) / HOLD;
+      if (p >= 1) go(at + 1); else paint(p);
+      raf = requestAnimationFrame(tick);
+    }
+    function run() { if (!raf && !stopped && seen) { t0 = performance.now(); raf = requestAnimationFrame(tick); } }
+    function stop(yes) {
+      if (yes && !stopped) spent += performance.now() - t0;
+      stopped = yes;
+      fig.classList.toggle('stopped', stopped);
+      if (stopped) paint(1); else { spent = 0; run(); }
+      label();
+    }
+    frame.addEventListener('click', () => stop(!stopped));
+    frame.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stop(!stopped); }
+      if (e.key === 'ArrowRight') { go(at + 1); stop(true); }
+      if (e.key === 'ArrowLeft') { go(at - 1); stop(true); }
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es) => {
+        const was = seen; seen = es[0].isIntersecting;
+        if (was && !seen && !stopped) spent += performance.now() - t0;
+        if (seen) run();
+      }, { threshold: 0.25 }).observe(frame);
+    }
+    for (const s of slides) s.loading = 'eager';
+    fig.classList.toggle('stopped', stopped);
+    go(0); run();
+  }
 }
 </script>
 <script>
