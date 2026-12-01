@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7YYP486NTF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7YYP486NTF');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Send feedback: FogWright</title>
 <meta name="description" content="Played FogWright? Tell Jack what worked, what didn't and what broke.">
@@ -333,6 +341,7 @@
       return;
     }
     location.href = 'mailto:' + encodeURIComponent(to.value.trim()) + '?subject=' + encodeURIComponent('Try FogWright with me') + '&body=' + encodeURIComponent(note);
+    if (window.gtag) gtag('event', 'friend_invite');
     fStatus.textContent = 'Your email app should open with the invite ready. Thank you for spreading the word!';
   });
   shareBtn.addEventListener('click', async () => {
@@ -487,6 +496,7 @@
         body: JSON.stringify(data)
       });
       if (!r.ok) throw new Error();
+      if (window.gtag) gtag('event', 'feedback_sent');
       showThanks();
     } catch (e) {
       status.textContent = "That didn't go through. Please try again in a moment.";

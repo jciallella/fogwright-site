@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7YYP486NTF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7YYP486NTF');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FogWright: a tower defense roguelike for Android</title>
 <meta name="description" content="Lay the road, raise the towers, guard the heart. FogWright is a tile-by-tile tower defense roguelike for Android phones and tablets, by Jack Artisan.">
@@ -354,6 +362,7 @@
       });
       if (!r.ok) throw new Error();
       form.reset();
+      if (window.gtag) gtag('event', 'generate_lead', { form: 'invite' });
       status.textContent = 'Thanks! Your request is in. Watch your inbox for the invite.';
     } catch (e) {
       status.textContent = "That didn't go through. Please try again in a moment.";
