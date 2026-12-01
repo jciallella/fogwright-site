@@ -725,3 +725,57 @@ img[data-full] { cursor: zoom-in; }
   .fb-rail.full .rail-heart, .fb-send .btn.ready::after, .done > .q-label .tick, .q.nudge { animation: none; }
   .rail-fill, .rail-heart, .chip.pic img { transition: none; }
 }
+
+
+/* ---------- phones: everything below only applies on small screens, so the desktop look is untouched ---------- */
+.nav-toggle { display: none; }
+@media (max-width: 960px) {
+  .nav-toggle {
+    display: inline-flex; flex-direction: column; justify-content: center; gap: 5px;
+    width: 46px; height: 46px; padding: 0 12px; border-radius: 12px; cursor: pointer;
+    border: 1px solid rgba(214, 226, 236, 0.18); background: rgba(7, 19, 33, 0.6);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  .nav-toggle span { display: block; height: 2px; border-radius: 2px; background: var(--gold); transition: transform 0.25s ease, opacity 0.2s ease; }
+  .nav.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav.open .nav-toggle span:nth-child(2) { opacity: 0; }
+  .nav.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav.open nav {
+    display: flex; flex-direction: column; gap: 0;
+    position: absolute; top: 100%; left: 14px; right: 14px; padding: 8px 0;
+    border: 1px solid rgba(243, 195, 91, 0.28); border-radius: 18px;
+    background: rgba(7, 19, 33, 0.96); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  .nav.open nav a { padding: 15px 22px; font-size: 17px; color: #fff; }
+  .nav.open nav a + a { border-top: 1px solid var(--line); }
+  .nav.open { background: rgba(7, 19, 33, 0.92); }
+}
+@media (max-width: 560px) {
+  body { overflow-x: clip; }
+  .nav { padding: 10px 16px; }
+
+  /* foes and masters: three across, names may wrap, a lone last one sits in the middle */
+  .foe-list, .masters { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 8px; row-gap: 26px; }
+  .foe-list li, .masters li { flex: 0 0 calc((100% - 16px) / 3); }
+  .foe-list img, .masters img { max-width: 104px; }
+  .foe-list span { font-size: 14px; }
+  .masters span { white-space: normal; font-size: 12.5px; padding: 0 2px; }
+
+  /* the invite form: the email box stays inside the card */
+  .invite-form input[type=email] { flex: 1 1 100%; min-width: 0; width: 100%; }
+
+  /* footer: centred */
+  .foot-inner { justify-items: center; text-align: center; gap: 26px; }
+  .foot-logo { width: 210px; }
+  .foot-links { justify-content: center; column-gap: 22px; row-gap: 12px; }
+}
+@media (max-width: 560px) {
+  /* tooltips in the outer columns open inward so they never run off the screen */
+  .foe-list li:nth-child(3n+1) .tip, .masters li:nth-child(3n+1) .tip { left: 0; transform: translate(0, 8px); }
+  .foe-list li:nth-child(3n) .tip, .masters li:nth-child(3n) .tip { left: auto; right: 0; transform: translate(0, 8px); }
+  .foe-list li:nth-child(3n+1):hover .tip, .foe-list li:nth-child(3n+1):focus .tip, .masters li:nth-child(3n+1):hover .tip, .masters li:nth-child(3n+1):focus .tip,
+  .foe-list li:nth-child(3n):hover .tip, .foe-list li:nth-child(3n):focus .tip, .masters li:nth-child(3n):hover .tip, .masters li:nth-child(3n):focus .tip { transform: translate(0, 0); }
+  .foe-list li:nth-child(3n+1) .tip::after, .masters li:nth-child(3n+1) .tip::after { left: 16.5vw; }
+  .foe-list li:nth-child(3n) .tip::after, .masters li:nth-child(3n) .tip::after { left: auto; right: 16.5vw; transform: translate(50%, -6px) rotate(45deg); }
+}

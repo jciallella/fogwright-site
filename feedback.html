@@ -19,7 +19,8 @@
   <a class="nav-brand" href="index.html" aria-label="FogWright home">
     <img class="nav-logo" src="assets/logo-nav.webp" alt="FogWright" width="133" height="66">
   </a>
-  <nav aria-label="Sections">
+  <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
+  <nav id="site-menu" aria-label="Sections">
     <a href="index.html#trailer">Trailer</a>
     <a href="index.html#play">How to Play</a>
     <a href="index.html#roads">Seven Roads</a>
@@ -514,6 +515,21 @@
     titles.forEach((t) => { t.classList.add('t-rule'); io.observe(t); });
   }
 }
+</script>
+<script>
+/* phone menu: the section links fold into a panel under the top bar */
+(function () {
+  var nav = document.querySelector('.nav'), btn = nav && nav.querySelector('.nav-toggle');
+  if (!btn) return;
+  function set(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
+  nav.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+})();
 </script>
 </body>
 </html>
