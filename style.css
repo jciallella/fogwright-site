@@ -60,6 +60,8 @@ section { padding: 64px 0; position: relative; }
 }
 .nav-brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font: 600 18px var(--ui); }
 .nav-brand img { border-radius: 10px; }
+.nav-brand .nav-logo { border-radius: 0; height: 66px; width: auto; display: block; filter: drop-shadow(0 2px 6px rgba(0,0,0,.45)); }
+@media (max-width: 640px) { .nav-brand .nav-logo { height: 50px; } }
 .nav nav { display: flex; gap: 26px; }
 .nav nav a { color: var(--mist); text-decoration: none; font-weight: 500; font-size: 15px; }
 .nav nav a:hover { color: var(--gold); }
