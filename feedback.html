@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send feedback: FogWright</title>
+<meta name="description" content="Played FogWright? Tell Jack what worked, what didn't and what broke.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1a29">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="fb-page">
+
+<header class="nav nav-solid">
+  <a class="nav-brand" href="index.html" aria-label="FogWright home">
+    <img src="assets/icon-192.png" alt="" width="40" height="40">
+    <span>FogWright</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="index.html#trailer">Trailer</a>
+    <a href="index.html#play">How to Play</a>
+    <a href="index.html#roads">Seven Roads</a>
+    <a href="index.html#faq">FAQ</a>
+  </nav>
+</header>
+
+<main class="fb">
+  <div class="fb-head">
+    <img src="assets/icons/lantern.webp" alt="" width="88" height="88">
+    <div>
+      <h1>How did it play?</h1>
+      <p>You're one of the first people to play FogWright. Tell me what worked, what didn't and what broke. It's mostly taps and takes about three minutes.</p>
+    </div>
+  </div>
+
+  <form id="fb-form" class="fb-form" novalidate>
+    <input type="hidden" name="_subject" value="FogWright feedback">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="text" name="_honey" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="fb-rail" id="fb-rail">
+      <img class="rail-heart" src="assets/icons/heart_alive.webp" alt="" width="397" height="440">
+      <div class="rail-main">
+        <p class="rail-text"><span id="rail-count">0 of 13</span> answered <span class="rail-hint">Answer the starred questions to light the heart</span></p>
+        <div class="rail-track" aria-hidden="true"><span class="rail-fill" id="rail-fill"></span></div>
+      </div>
+      <button class="rail-next" type="button" id="rail-next">Next question</button>
+    </div>
+
+    <fieldset class="fb-card">
+      <legend><img src="assets/outfits/wright.webp" alt="" width="56" height="56"><span class="leg-t">Your playthrough</span><span class="leg-n"></span></legend>
+
+      <div class="q" data-req>
+        <p class="q-label" id="q-rating">Overall, how much are you enjoying it? <span class="star">*</span></p>
+        <div class="chips scale" role="radiogroup" aria-labelledby="q-rating">
+          <label class="chip"><input type="radio" name="Overall rating" value="1 - Not for me"><span>1</span></label>
+          <label class="chip"><input type="radio" name="Overall rating" value="2"><span>2</span></label>
+          <label class="chip"><input type="radio" name="Overall rating" value="3"><span>3</span></label>
+          <label class="chip"><input type="radio" name="Overall rating" value="4"><span>4</span></label>
+          <label class="chip"><input type="radio" name="Overall rating" value="5"><span>5</span></label>
+          <label class="chip"><input type="radio" name="Overall rating" value="6"><span>6</span></label>
+          <label class="chip"><input type="radio" name="Overall rating" value="7"><span>7</span></label>
+          <label class="chip"><input type="radio" name="Overall rating" value="8"><span>8</span></label>
+          <label class="chip"><input type="radio" name="Overall rating" value="9"><span>9</span></label>
+          <label class="chip"><input type="radio" name="Overall rating" value="10 - Love it"><span>10</span></label>
+        </div>
+        <div class="scale-ends"><span>1 Not for me</span><span>10 Love it</span></div>
+      </div>
+
+      <div class="q" data-req>
+        <p class="q-label" id="q-time">How much have you played? <span class="star">*</span></p>
+        <div class="chips" role="radiogroup" aria-labelledby="q-time">
+          <label class="chip"><input type="radio" name="Time played" value="One match"><span>One match</span></label>
+          <label class="chip"><input type="radio" name="Time played" value="A couple matches"><span>A couple matches</span></label>
+          <label class="chip"><input type="radio" name="Time played" value="Most days"><span>Most days</span></label>
+          <label class="chip"><input type="radio" name="Time played" value="Can't put it down"><span>Can't put it down</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-req>
+        <p class="q-label" id="q-far">How far have you got? <span class="star">*</span></p>
+        <div class="chips pics n4" role="radiogroup" aria-labelledby="q-far">
+          <label class="chip pic"><input type="radio" name="Furthest" value="Not past wave 5"><span><img src="assets/enemies/grunt.webp" alt="" width="64" height="64">Not past wave 5</span></label>
+          <label class="chip pic"><input type="radio" name="Furthest" value="Waves 6 to 14"><span><img src="assets/enemies/brute.webp" alt="" width="64" height="64">Waves 6 to 14</span></label>
+          <label class="chip pic"><input type="radio" name="Furthest" value="Waves 15 to 19"><span><img src="assets/enemies/golem.webp" alt="" width="64" height="64">Waves 15 to 19</span></label>
+          <label class="chip pic"><input type="radio" name="Furthest" value="Won a match"><span><img src="assets/icons/honors.webp" alt="" width="64" height="64">Won a match</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-req>
+        <p class="q-label" id="q-honors">How many honors have you earned? <span class="star">*</span> <span class="hint-inline">Your count is at the top of the Honors screen</span></p>
+        <div class="chips honors-row" role="radiogroup" aria-labelledby="q-honors">
+          <img class="honors-badge" src="assets/icons/honors.webp" alt="" width="52" height="52">
+          <label class="chip"><input type="radio" name="Honors earned" value="None yet"><span>None yet</span></label>
+          <label class="chip"><input type="radio" name="Honors earned" value="1 to 5"><span>1 to 5</span></label>
+          <label class="chip"><input type="radio" name="Honors earned" value="6 to 12"><span>6 to 12</span></label>
+          <label class="chip"><input type="radio" name="Honors earned" value="13 to 20"><span>13 to 20</span></label>
+          <label class="chip"><input type="radio" name="Honors earned" value="21 or more"><span>21 or more</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-req>
+        <p class="q-label" id="q-modes">What have you tried? <span class="star">*</span> <span class="hint-inline">Pick any</span></p>
+        <div class="chips pics n5" role="group" aria-labelledby="q-modes">
+          <label class="chip pic"><input type="checkbox" name="Tried" value="A normal match"><span><img src="assets/icons/match.webp" alt="" width="64" height="64">Normal match</span></label>
+          <label class="chip pic"><input type="checkbox" name="Tried" value="Seven Roads"><span><img src="assets/icons/roads.webp" alt="" width="64" height="64">Seven Roads</span></label>
+          <label class="chip pic"><input type="checkbox" name="Tried" value="Daily Isle"><span><img src="assets/icons/daily.webp" alt="" width="64" height="64">Daily Isle</span></label>
+          <label class="chip pic"><input type="checkbox" name="Tried" value="Vows"><span><img src="assets/icons/vows.webp" alt="" width="64" height="64">Vows</span></label>
+          <label class="chip pic"><input type="checkbox" name="Tried" value="3D view"><span><img src="assets/icons/views.webp" alt="" width="64" height="64">3D view</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="fb-card">
+      <legend><img src="assets/bosses/fogbound.webp" alt="" width="56" height="56"><span class="leg-t">How it feels</span><span class="leg-n"></span></legend>
+
+      <div class="q" data-req>
+        <p class="q-label" id="q-learn">How easy was it to learn? <span class="star">*</span></p>
+        <div class="chips" role="radiogroup" aria-labelledby="q-learn">
+          <label class="chip"><input type="radio" name="Learning" value="Clear right away"><span>Right away</span></label>
+          <label class="chip"><input type="radio" name="Learning" value="One match"><span>One match</span></label>
+          <label class="chip"><input type="radio" name="Learning" value="A couple matches"><span>A couple matches</span></label>
+          <label class="chip"><input type="radio" name="Learning" value="Still learning"><span>Still learning</span></label>
+          <label class="chip"><input type="radio" name="Learning" value="Still confused"><span>Still confused</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-req>
+        <p class="q-label" id="q-diff">How hard is it? <span class="star">*</span></p>
+        <div class="chips" role="radiogroup" aria-labelledby="q-diff">
+          <label class="chip"><input type="radio" name="Difficulty" value="Way too easy"><span>Way too easy</span></label>
+          <label class="chip"><input type="radio" name="Difficulty" value="A bit easy"><span>A bit easy</span></label>
+          <label class="chip"><input type="radio" name="Difficulty" value="About right"><span>About right</span></label>
+          <label class="chip"><input type="radio" name="Difficulty" value="A bit hard"><span>A bit hard</span></label>
+          <label class="chip"><input type="radio" name="Difficulty" value="Way too hard"><span>Way too hard</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-req>
+        <label class="q-label" for="q-best">What did you enjoy most? <span class="star">*</span></label>
+        <div class="sugs" data-for="q-best"><span class="sugs-hint">Tap to add</span><button class="sug" type="button" aria-pressed="false">Building the isle</button><button class="sug" type="button" aria-pressed="false">The towers</button><button class="sug" type="button" aria-pressed="false">Seven Roads</button><button class="sug" type="button" aria-pressed="false">The art</button><button class="sug" type="button" aria-pressed="false">The music</button><button class="sug" type="button" aria-pressed="false">Outfits and backgrounds</button></div>
+        <textarea id="q-best" name="Enjoyed most" rows="3" placeholder="Tap a few above, or tell me in your own words"></textarea>
+      </div>
+
+      <div class="q" data-req>
+        <label class="q-label" for="q-worst">What frustrated you or felt unclear? <span class="star">*</span></label>
+        <div class="sugs" data-for="q-worst"><span class="sugs-hint">Tap to add</span><button class="sug" type="button" aria-pressed="false">Rules were unclear</button><button class="sug" type="button" aria-pressed="false">Too hard too soon</button><button class="sug" type="button" aria-pressed="false">Waves felt slow</button><button class="sug" type="button" aria-pressed="false">Tiles hard to tap</button><button class="sug" type="button" aria-pressed="false">Too much to read</button><button class="sug" type="button" aria-pressed="false">Nothing really</button></div>
+        <textarea id="q-worst" name="Frustrating or unclear" rows="3" placeholder="Tap a few above, or tell me in your own words"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset class="fb-card">
+      <legend><img src="assets/enemies/bandit.webp" alt="" width="56" height="56"><span class="leg-t">Bugs and your phone</span><span class="leg-n"></span></legend>
+
+      <div class="q" data-req>
+        <p class="q-label" id="q-run">How does it run? <span class="star">*</span></p>
+        <div class="chips" role="radiogroup" aria-labelledby="q-run">
+          <label class="chip"><input type="radio" name="Performance" value="Smooth"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3-6 6-6 9 0s6 6 9 0"/></svg>Smooth</span></label>
+          <label class="chip"><input type="radio" name="Performance" value="Stutters now and then"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h4l2-5 3 9 2-6 2 3h5"/></svg>Stutters now and then</span></label>
+          <label class="chip"><input type="radio" name="Performance" value="Slow or gets hot"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 2 1 3 3 3 5"/></svg>Slow or gets hot</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-req>
+        <p class="q-label" id="q-bug">Did anything break or crash? <span class="star">*</span></p>
+        <div class="chips" role="radiogroup" aria-labelledby="q-bug">
+          <label class="chip"><input type="radio" name="Bugs" value="No"><span>No</span></label>
+          <label class="chip"><input type="radio" name="Bugs" value="Yes"><span>Yes</span></label>
+        </div>
+      </div>
+
+      <div class="q" id="bug-detail" data-req hidden>
+        <label class="q-label" for="q-bugtext">What happened, and what were you doing just before? <span class="star">*</span></label>
+        <textarea id="q-bugtext" name="Bug details" rows="4" placeholder="For example: tapped Send Wave on wave 12 and the screen froze"></textarea>
+      </div>
+
+      <div class="q two">
+        <div data-req>
+          <label class="q-label" for="q-device">Phone or tablet <span class="star">*</span></label>
+          <input id="q-device" name="Device" type="text" placeholder="Pixel 8, Galaxy Tab S9…" autocomplete="off">
+        </div>
+        <div>
+          <label class="q-label" for="q-ver">Game version <span class="hint-inline">If you know it</span></label>
+          <input id="q-ver" name="Game version" type="text" placeholder="1.0.2" autocomplete="off">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="fb-card">
+      <legend><img src="assets/icons/stranger.webp" alt="" width="56" height="56"><span class="leg-t">Last bits</span><span class="leg-n"></span></legend>
+
+      <div class="q" data-req>
+        <p class="q-label" id="q-rec">Would you tell a friend about it? <span class="star">*</span></p>
+        <div class="chips" role="radiogroup" aria-labelledby="q-rec">
+          <label class="chip"><input type="radio" name="Would recommend" value="Already have"><span>Already have</span></label>
+          <label class="chip"><input type="radio" name="Would recommend" value="Yes"><span>Yes</span></label>
+          <label class="chip"><input type="radio" name="Would recommend" value="Maybe"><span>Maybe</span></label>
+          <label class="chip"><input type="radio" name="Would recommend" value="Not yet"><span>Not yet</span></label>
+        </div>
+        <div class="friend" id="friend" hidden>
+          <p class="friend-title">Invite them now?</p>
+          <p class="friend-sub">Pop in their email and your email app opens with a short invite and a link to the site, ready to send.</p>
+          <div class="friend-row">
+            <label class="sr" for="friend-email">Your friend's email</label>
+            <input id="friend-email" type="email" placeholder="friend@gmail.com" autocomplete="off">
+            <button class="btn btn-ghost" type="button" id="friend-send">Write the invite</button>
+          </div>
+          <button class="link-btn" type="button" id="friend-share" hidden>Or share the link another way</button>
+          <p class="friend-status" id="friend-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label" for="q-else">Anything else?</label>
+        <textarea id="q-else" name="Anything else" rows="3" placeholder="Ideas, wishes, things you'd change"></textarea>
+      </div>
+
+      <div class="q">
+        <label class="q-label" for="q-email">Your email <span class="hint-inline">Only if you'd like a reply</span></label>
+        <input id="q-email" name="email" type="email" placeholder="you@gmail.com" autocomplete="email">
+      </div>
+    </fieldset>
+
+    <fieldset class="fb-card fb-extra">
+      <legend><img src="assets/icons/relic.webp" alt="" width="56" height="56"><span class="leg-t">Three quick extras</span><span class="leg-n">Optional</span></legend>
+
+      <div class="q">
+        <p class="q-label" id="q-tower">Which tower do you lean on most?</p>
+        <div class="chips pics n6" role="radiogroup" aria-labelledby="q-tower">
+          <label class="chip pic"><input type="radio" name="Favourite tower" value="Archer"><span><img src="assets/kit/archer.webp" alt="" width="64" height="64">Archer</span></label>
+          <label class="chip pic"><input type="radio" name="Favourite tower" value="Ballista"><span><img src="assets/kit/ballista.webp" alt="" width="64" height="64">Ballista</span></label>
+          <label class="chip pic"><input type="radio" name="Favourite tower" value="Cannon"><span><img src="assets/kit/cannon.webp" alt="" width="64" height="64">Cannon</span></label>
+          <label class="chip pic"><input type="radio" name="Favourite tower" value="Flame Tower"><span><img src="assets/kit/flame.webp" alt="" width="64" height="64">Flame</span></label>
+          <label class="chip pic"><input type="radio" name="Favourite tower" value="Frost Tower"><span><img src="assets/kit/frost.webp" alt="" width="64" height="64">Frost</span></label>
+          <label class="chip pic"><input type="radio" name="Favourite tower" value="Storm Tower"><span><img src="assets/kit/mage.webp" alt="" width="64" height="64">Storm</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="q-label" id="q-sound">Do you play with the sound on?</p>
+        <div class="chips" role="radiogroup" aria-labelledby="q-sound">
+          <label class="chip"><input type="radio" name="Sound" value="Always"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Always</span></label>
+          <label class="chip"><input type="radio" name="Sound" value="Sometimes"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>Sometimes</span></label>
+          <label class="chip"><input type="radio" name="Sound" value="Music off, sounds on"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path d="M3 3l18 18"/></svg>Sounds only</span></label>
+          <label class="chip"><input type="radio" name="Sound" value="Never"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>Never</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="q-label" id="q-price">Three of the Seven Roads will be paid add-ons, each with its own builder outfit. What feels fair for each?</p>
+        <div class="chips" role="radiogroup" aria-labelledby="q-price">
+          <label class="chip"><input type="radio" name="Fair price per paid road" value="Free only"><span>Free only</span></label>
+          <label class="chip"><input type="radio" name="Fair price per paid road" value="$0.99"><span>$0.99</span></label>
+          <label class="chip"><input type="radio" name="Fair price per paid road" value="$1.99"><span>$1.99</span></label>
+          <label class="chip"><input type="radio" name="Fair price per paid road" value="$2.99"><span>$2.99</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="fb-send">
+      <button class="btn btn-gold" type="submit">Send feedback</button>
+      <p class="fb-status" id="fb-status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+
+  <section class="fb-done" id="fb-done" hidden aria-labelledby="ty-title">
+    <div class="ty-stage" aria-hidden="true">
+      <span class="ty-ring r1"></span><span class="ty-ring r2"></span><span class="ty-ring r3"></span>
+      <span class="ember" style="--x:-120px;--d:0s;--t:4.2s"></span><span class="ember" style="--x:-80px;--d:1.1s;--t:3.6s"></span>
+      <span class="ember" style="--x:-40px;--d:2.3s;--t:4.6s"></span><span class="ember" style="--x:-10px;--d:0.6s;--t:3.9s"></span>
+      <span class="ember" style="--x:20px;--d:1.8s;--t:4.4s"></span><span class="ember" style="--x:55px;--d:0.3s;--t:3.7s"></span>
+      <span class="ember" style="--x:90px;--d:2.7s;--t:4.1s"></span><span class="ember" style="--x:125px;--d:1.4s;--t:4.8s"></span>
+      <span class="ember" style="--x:-150px;--d:3.1s;--t:5s"></span><span class="ember" style="--x:150px;--d:2s;--t:4.5s"></span>
+      <img class="ty-heart" src="assets/icons/heart_alive.webp" alt="" width="397" height="440">
+    </div>
+    <h2 id="ty-title">Thank you</h2>
+    <p class="ty-lede">You helped keep the heart of the isle burning.</p>
+    <p class="ty-body">FogWright is made by one person, and feedback like yours is how it gets better. I read every answer, and it shapes what comes next.</p>
+    <p class="ty-sign">Jack</p>
+    <div class="ty-actions">
+      <a class="btn btn-gold" href="index.html">Back to FogWright</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <img src="assets/wordmark.webp" alt="FogWright" class="foot-logo" loading="lazy" width="1200" height="598">
+    <div>
+      <p class="foot-links"><a href="https://jackartisan.com/fogwright-privacy.html">Privacy Policy</a><a href="index.html#invite">Get Invited</a><a href="index.html">FogWright Home</a></p>
+      <p class="fine">&copy; 2026 Jack Artisan. Google Play&trade; is owned by Google LLC.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const SITE = 'https://fogwright.games/';
+  const form = document.getElementById('fb-form');
+  const status = document.getElementById('fb-status');
+  const done = document.getElementById('fb-done');
+  const bugBox = document.getElementById('bug-detail');
+  const friend = document.getElementById('friend');
+  const fStatus = document.getElementById('friend-status');
+  const shareBtn = document.getElementById('friend-share');
+  if (navigator.share) shareBtn.hidden = false;
+
+  // a box opens only when the answer calls for it
+  form.addEventListener('change', (ev) => {
+    const t = ev.target;
+    if (t.name === 'Bugs') bugBox.hidden = t.value !== 'Yes';
+    if (t.name === 'Would recommend') friend.hidden = !(t.value === 'Yes' || t.value === 'Already have');
+    const q = t.closest('[data-req]');
+    if (q) q.classList.remove('missing');
+  });
+  form.addEventListener('input', (ev) => {
+    const q = ev.target.closest('[data-req]');
+    if (q && ev.target.value.trim()) q.classList.remove('missing');
+  });
+
+  // invite a friend: their own email app sends it, so it comes from someone they know
+  const note = "Hey! I've been testing a tower defense game called FogWright and I think you'd like it. Have a look, and request an invite to play it early:\n\n" + SITE + "#invite";
+  document.getElementById('friend-send').addEventListener('click', () => {
+    const to = document.getElementById('friend-email');
+    if (!to.value.trim() || !to.checkValidity()) {
+      fStatus.textContent = "That email address doesn't look right.";
+      to.focus();
+      return;
+    }
+    location.href = 'mailto:' + encodeURIComponent(to.value.trim()) + '?subject=' + encodeURIComponent('Try FogWright with me') + '&body=' + encodeURIComponent(note);
+    fStatus.textContent = 'Your email app should open with the invite ready. Thank you for spreading the word!';
+  });
+  shareBtn.addEventListener('click', async () => {
+    try { await navigator.share({ title: 'FogWright', text: "I've been testing FogWright and I think you'd like it.", url: SITE }); } catch (e) {}
+  });
+
+  function answered(q) {
+    const boxes = q.querySelectorAll('input[type=radio], input[type=checkbox]');
+    if (boxes.length) return [...boxes].some((b) => b.checked);
+    const field = q.querySelector('textarea, input[type=text], input[type=email]');
+    return !!(field && field.value.trim());
+  }
+
+  // ---- keep people moving: ticks, the heart rail, quick picks ----
+  const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  const rail = document.getElementById('fb-rail');
+  const railCount = document.getElementById('rail-count');
+  const railFill = document.getElementById('rail-fill');
+  const railHint = rail.querySelector('.rail-hint');
+  const nextBtn = document.getElementById('rail-next');
+  const sendBtn = form.querySelector('button[type=submit]');
+  const reqs = () => [...form.querySelectorAll('[data-req]')].filter((q) => !q.hidden);
+  for (const star of form.querySelectorAll('[data-req] .q-label .star')) {
+    star.insertAdjacentHTML('afterend', '<span class="tick" aria-hidden="true"></span>');
+  }
+  function refresh() {
+    const all = reqs();
+    let n = 0;
+    for (const q of all) {
+      const ok = answered(q);
+      q.classList.toggle('done', ok);
+      if (ok) n++;
+    }
+    const full = n === all.length;
+    railCount.textContent = n + ' of ' + all.length;
+    railFill.style.width = (all.length ? (n / all.length) * 100 : 0) + '%';
+    rail.style.setProperty('--p', all.length ? n / all.length : 0);
+    rail.classList.toggle('full', full);
+    railHint.textContent = full ? 'The heart is lit. Send it when you’re ready.' : 'Answer the starred questions to light the heart';
+    nextBtn.textContent = full ? 'Send it' : 'Next question';
+    sendBtn.classList.toggle('ready', full);
+    for (const card of form.querySelectorAll('.fb-card:not(.fb-extra)')) {
+      const qs = [...card.querySelectorAll('[data-req]')].filter((q) => !q.hidden);
+      const d = qs.filter((q) => q.classList.contains('done')).length;
+      card.querySelector('.leg-n').textContent = d === qs.length ? 'Done' : d + ' of ' + qs.length;
+      card.classList.toggle('done', d === qs.length);
+    }
+    if (/missing|left/.test(status.textContent)) {
+      status.textContent = full ? 'All set. Ready when you are.' : (all.length - n) + ' left to answer.';
+    }
+  }
+  function nudge(q) {
+    q.classList.remove('nudge');
+    void q.offsetWidth;
+    q.classList.add('nudge');
+  }
+  nextBtn.addEventListener('click', () => {
+    const q = reqs().find((x) => !answered(x));
+    if (!q) {
+      sendBtn.scrollIntoView({ behavior: smooth, block: 'center' });
+      setTimeout(() => sendBtn.focus({ preventScroll: true }), 350);
+      return;
+    }
+    q.scrollIntoView({ behavior: smooth, block: 'center' });
+    nudge(q);
+    const field = q.querySelector('textarea, input[type=text]');
+    if (field) setTimeout(() => field.focus({ preventScroll: true }), 350);
+  });
+  // after a single tap answer, bring the next open question up if it's off screen
+  form.addEventListener('change', (ev) => {
+    refresh();
+    const t = ev.target;
+    if (t.type !== 'radio' || t.name === 'Bugs' || t.name === 'Would recommend') return;
+    const q = t.closest('[data-req]');
+    if (!q) return;
+    const list = reqs();
+    const next = list.slice(list.indexOf(q) + 1).find((x) => !answered(x));
+    if (!next) return;
+    const top = next.getBoundingClientRect().top;
+    if (top > innerHeight * 0.8) setTimeout(() => window.scrollBy({ top: top - innerHeight * 0.4, behavior: smooth }), 280);
+  });
+  form.addEventListener('input', refresh);
+  // quick picks write into the box for you; tap again to take one out
+  for (const box of form.querySelectorAll('.sugs')) {
+    const ta = document.getElementById(box.dataset.for);
+    const parts = () => ta.value.split(',').map((x) => x.trim()).filter(Boolean);
+    const sync = () => {
+      const have = parts();
+      for (const b of box.querySelectorAll('.sug')) b.setAttribute('aria-pressed', have.includes(b.textContent) ? 'true' : 'false');
+    };
+    box.addEventListener('click', (ev) => {
+      const b = ev.target.closest('.sug');
+      if (!b) return;
+      let p = parts();
+      p = p.includes(b.textContent) ? p.filter((x) => x !== b.textContent) : p.concat(b.textContent);
+      ta.value = p.join(', ');
+      ta.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    ta.addEventListener('input', sync);
+  }
+  // on a phone, fill in the model so nobody has to look it up
+  (async () => {
+    const dev = document.getElementById('q-device');
+    let model = '';
+    try {
+      if (navigator.userAgentData && navigator.userAgentData.mobile) {
+        model = (await navigator.userAgentData.getHighEntropyValues(['model'])).model || '';
+      }
+    } catch (e) {}
+    if (!model) {
+      const m = navigator.userAgent.match(/Android [\d.]+; ([^;)]+)\)/);
+      if (m && m[1].trim() !== 'K') model = m[1].trim();
+    }
+    if (model && !dev.value) {
+      dev.value = model;
+      dev.closest('[data-req]').querySelector('.q-label').insertAdjacentHTML('beforeend', '<span class="hint-inline">Filled in from this phone</span>');
+      refresh();
+    }
+  })();
+  refresh();
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const missing = [...form.querySelectorAll('[data-req]')].filter((q) => !q.hidden && !answered(q));
+    missing.forEach((q) => q.classList.add('missing'));
+    if (missing.length) {
+      status.textContent = missing.length === 1 ? 'One answer is still missing.' : missing.length + ' answers are still missing.';
+      missing[0].scrollIntoView({ behavior: smooth, block: 'center' });
+      nudge(missing[0]);
+      return;
+    }
+    const email = form.querySelector('#q-email');
+    if (email.value && !email.checkValidity()) {
+      status.textContent = "That email address doesn't look right.";
+      email.focus();
+      return;
+    }
+    // gather the answers; a question with several ticks becomes one line
+    const data = {};
+    for (const [k, v] of new FormData(form)) {
+      if (!String(v).trim() && !k.startsWith('_')) continue;
+      data[k] = data[k] ? data[k] + ', ' + v : v;
+    }
+    if (bugBox.hidden) delete data['Bug details'];
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/jciallella@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (!r.ok) throw new Error();
+      showThanks();
+    } catch (e) {
+      status.textContent = "That didn't go through. Please try again in a moment.";
+      btn.disabled = false;
+    }
+  });
+
+  function showThanks() {
+    form.hidden = true;
+    document.querySelector('.fb-head').hidden = true;
+    done.hidden = false;
+    done.classList.add('play');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  if (location.hash === '#thanks') showThanks();
+}
+</script>
+<script>
+{
+  // each section title draws its gold rule the first time it comes into view
+  const titles = document.querySelectorAll('.wrap > h2, .play-copy > h2, .more-right > h2, .fb-head h1');
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-titles');
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('shown'); io.unobserve(e.target); }
+    }, { threshold: 0.6 });
+    titles.forEach((t) => { t.classList.add('t-rule'); io.observe(t); });
+  }
+}
+</script>
+</body>
+</html>

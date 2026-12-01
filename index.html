@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FogWright: a tower defense roguelike for Android</title>
+<meta name="description" content="Lay the road, raise the towers, guard the heart. FogWright is a tile-by-tile tower defense roguelike for Android phones and tablets, by Jack Artisan.">
+<meta property="og:title" content="FogWright">
+<meta property="og:description" content="Lay the road. Raise the towers. Guard the heart. A tower defense roguelike for Android.">
+<meta property="og:image" content="https://fogwright.games/assets/og.jpg">
+<meta property="og:url" content="https://fogwright.games/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1a29">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <a class="nav-brand" href="#top" aria-label="FogWright home">
+    <img src="assets/icon-192.png" alt="" width="40" height="40">
+    <span>FogWright</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#trailer">Trailer</a>
+    <a href="#play">How to Play</a>
+    <a href="#roads">Seven Roads</a>
+    <a href="#gallery">Shots</a>
+    <a href="#faq">FAQ</a>
+    <a href="feedback.html">Feedback</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero.jpg" aria-hidden="true">
+    <source src="assets/hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="fog-veil" aria-hidden="true">
+    <span class="bank b1"></span><span class="bank b2"></span><span class="bank b3"></span><span class="bank b4"></span>
+  </div>
+  <div class="hero-inner"><div class="hero-copy">
+    <h1 id="hero-title"><img class="wordmark" src="assets/wordmark.webp" alt="FogWright" width="1200" height="598"></h1>
+    <p class="hero-line">Lay road. Raise towers.<br>Guard the heart.</p>
+    <p class="hero-sub">Crawl a tower-defense roguelike for Android, built one tile at a time on an isle lost in the fog.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#trailer"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M10 7.8v8.4l6.6-4.2z"/></svg>Watch the trailer</a>
+      <span class="btn btn-soon" aria-label="Coming soon to Google Play">Coming soon to Google Play</span>
+    </div>
+    <p class="hero-note">In closed testing now on Android phones and tablets. <a class="invite" href="#invite">Request an invite</a></p>
+  </div></div>
+</section>
+
+<section class="trailer" id="trailer" aria-labelledby="trailer-title">
+  <div class="wrap">
+    <h2 id="trailer-title">Watch the Trailer</h2>
+    <div class="video-frame">
+      <video controls preload="metadata" poster="assets/trailer-poster.jpg">
+        <source src="assets/fogwright-trailer.mp4" type="video/mp4">
+        Your browser can't play this video.
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="play" id="play" aria-labelledby="play-title">
+  <div class="wrap play-grid">
+    <div class="play-copy">
+      <h2 id="play-title">How a match goes</h2>
+      <p class="lede">You start with a scrap of land, a short road, one Archer and a heart. The rest you draw and build.</p>
+      <ol class="steps">
+        <li>
+          <h3>Draw and place</h3>
+          <p>Every tile must touch one already placed. Plan where the road bends before you need it.</p>
+        </li>
+        <li>
+          <h3>Send the wave</h3>
+          <p>Enemies march from the portal along your road to the heart. Your towers fire on their own.</p>
+        </li>
+        <li>
+          <h3>Grow the isle</h3>
+          <p>Spend coins on tiles, deeds on new land and wrecking balls on the tiles you regret.</p>
+        </li>
+        <li>
+          <h3>Hold for twenty waves</h3>
+          <p>Survive wave 20 and the fog lifts. Run out of health and the isle is lost.</p>
+        </li>
+      </ol>
+    </div>
+    <figure class="phone">
+      <img data-full="assets/lg/shot-wave.webp" src="assets/shots/shot-wave.webp" alt="A wave of enemies on a built-up isle, with towers firing along the road" width="540" height="960" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<section class="land" aria-labelledby="land-title">
+  <div class="wrap">
+    <h2 id="land-title">Let the land boost your towers</h2>
+    <p class="lede lede-wide">Towers care what grows beside them: most reach further next to Forest and fire faster next to Water. Each match deals the Archer, two special towers and one kind of trap, so no two isles play alike.</p>
+    <ul class="kit" aria-label="Towers">
+      <li><img data-full="assets/lg/kit-archer.webp" src="assets/kit/archer.webp" alt="" loading="lazy"><span>Archer</span></li>
+      <li><img data-full="assets/lg/kit-ballista.webp" src="assets/kit/ballista.webp" alt="" loading="lazy"><span>Ballista</span></li>
+      <li><img data-full="assets/lg/kit-cannon.webp" src="assets/kit/cannon.webp" alt="" loading="lazy"><span>Cannon</span></li>
+      <li><img data-full="assets/lg/kit-flame.webp" src="assets/kit/flame.webp" alt="" loading="lazy"><span>Flame Tower</span></li>
+      <li><img data-full="assets/lg/kit-frost.webp" src="assets/kit/frost.webp" alt="" loading="lazy"><span>Frost Tower</span></li>
+      <li><img data-full="assets/lg/kit-mage.webp" src="assets/kit/mage.webp" alt="" loading="lazy"><span>Storm Tower</span></li>
+    </ul>
+    <div class="rules-row">
+      <div class="rule">
+        <img src="assets/icons/relic_stack.webp" alt="" loading="lazy">
+        <div><h3>Relics</h3><p>Seven great buildings, from the Lighthouse to the Grand Bazaar, that bend the rules.</p></div>
+      </div>
+      <div class="rule">
+        <img src="assets/icons/contract_stack.webp" alt="" loading="lazy">
+        <div><h3>Bonus Contracts</h3><p>One turns up in your hand: pick one of three new rules, and the other two burn.</p></div>
+      </div>
+      <div class="rule">
+        <img src="assets/icons/stranger_stack.webp" alt="" loading="lazy">
+        <div><h3>Strangers</h3><p>Travellers walk out of the fog to sell, wager or beg. Place what you accept at once.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="roads" id="roads" aria-labelledby="roads-title">
+  <div class="wrap">
+    <h2 id="roads-title">Seven Roads</h2>
+    <p class="lede">A journey across seven isles. Each road has sixteen beacons to light, easy and hard turns to choose between, camps, gamblers and traders along the way, and a master waiting at the end.</p>
+    <div class="carousel">
+    <ul class="road-strip" aria-label="The seven roads" tabindex="0">
+      <li><img data-full="assets/lg/road1.webp" src="assets/maps/road1.webp" alt="" loading="lazy"><div><h3>Moonveil Keep</h3><p>A castle isle under the aurora</p><p class="boss"><img src="assets/bosses/fogbound.webp" alt="" loading="lazy">The Fogbound Lord</p></div></li>
+      <li><img data-full="assets/lg/road2.webp" src="assets/maps/road2.webp" alt="" loading="lazy"><div><h3>Mirelight Fen</h3><p>Drowned groves and fireflies</p><p class="boss"><img src="assets/bosses/mire.webp" alt="" loading="lazy">The Mire Mother</p></div></li>
+      <li><img data-full="assets/lg/road3.webp" src="assets/maps/road3.webp" alt="" loading="lazy"><div><h3>Cinderforge</h3><p>A forge inside a volcano</p><p class="boss"><img src="assets/bosses/cinder.webp" alt="" loading="lazy">The Cinder Colossus</p></div></li>
+      <li><img data-full="assets/lg/road4.webp" src="assets/maps/road4.webp" alt="" loading="lazy"><div><h3>Sunscour Mesa</h3><p>A desert adrift in the clouds</p><p class="boss"><img src="assets/bosses/dune.webp" alt="" loading="lazy">The Dune Tyrant</p></div></li>
+      <li><img data-full="assets/lg/road5.webp" src="assets/maps/road5.webp" alt="" loading="lazy"><div><h3>Shardfall Deep</h3><p>Crystal caverns and waterfalls</p><p class="boss"><img src="assets/bosses/shard.webp" alt="" loading="lazy">The Shard Sovereign</p></div></li>
+      <li><img data-full="assets/lg/road6.webp" src="assets/maps/road6.webp" alt="" loading="lazy"><div><h3>The Sky Garden</h3><p>Gardens above a sea of cloud</p><p class="boss"><img src="assets/bosses/bloom.webp" alt="" loading="lazy">The Bloom Tyrant</p></div></li>
+      <li><img data-full="assets/lg/road7.webp" src="assets/maps/road7.webp" alt="" loading="lazy"><div><h3>Stormwreck Harbor</h3><p>A drowned port under lightning</p><p class="boss"><img src="assets/bosses/admiral.webp" alt="" loading="lazy">The Drowned Admiral</p></div></li>
+    </ul>
+    </div>
+    <div class="car-controls">
+      <button class="car-btn" type="button" data-dir="-1" aria-label="Scroll back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+      <div class="car-track" aria-hidden="true"><span class="car-thumb"></span></div>
+      <button class="car-btn" type="button" data-dir="1" aria-label="Scroll on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="foes" aria-labelledby="foes-title">
+  <div class="wrap">
+    <h2 id="foes-title">What comes out of the fog</h2>
+    <p class="hint">Tap or hover over any of them to see what they do.</p>
+    <ul class="foe-list">
+      <li tabindex="0"><img data-full="assets/lg/enemy-grunt.webp" src="assets/enemies/grunt.webp" alt="" loading="lazy"><span>Grunt</span><p class="tip" role="tooltip">Steady and plentiful. The bulk of every wave.</p></li>
+      <li tabindex="0"><img data-full="assets/lg/enemy-scout.webp" src="assets/enemies/scout.webp" alt="" loading="lazy"><span>Scout</span><p class="tip" role="tooltip">Fast and fragile. Gone past a slow tower before it fires twice.</p></li>
+      <li tabindex="0"><img data-full="assets/lg/enemy-wisp.webp" src="assets/enemies/wisp.webp" alt="" loading="lazy"><span>Wisp</span><p class="tip" role="tooltip">A ghost of the fog itself, quick and hard to pin down.</p></li>
+      <li tabindex="0"><img data-full="assets/lg/enemy-brute.webp" src="assets/enemies/brute.webp" alt="" loading="lazy"><span>Brute</span><p class="tip" role="tooltip">Slow, horned and hard to stop.</p></li>
+      <li tabindex="0"><img data-full="assets/lg/enemy-shell.webp" src="assets/enemies/shell.webp" alt="" loading="lazy"><span>Shellback</span><p class="tip" role="tooltip">Shrugs off hits under its shell.</p></li>
+      <li tabindex="0"><img data-full="assets/lg/enemy-golem.webp" src="assets/enemies/golem.webp" alt="" loading="lazy"><span>Stone Golem</span><p class="tip" role="tooltip">Huge and slow. Costs double if it reaches the heart.</p></li>
+      <li tabindex="0"><img data-full="assets/lg/enemy-bandit.webp" src="assets/enemies/bandit.webp" alt="" loading="lazy"><span>Bandit</span><p class="tip" role="tooltip">Leaves the road to rob your Bank, your coin bags and your relics.</p></li>
+    </ul>
+    <h3 class="masters-title">And at the end of every road, its master</h3>
+    <ul class="masters" aria-label="The masters of the Seven Roads">
+      <li tabindex="0"><img data-full="assets/lg/boss-fogbound.webp" src="assets/bosses/fogbound.webp" alt="" loading="lazy"><span>The Fogbound Lord</span><p class="tip" role="tooltip">Waits at the end of Moonveil Keep.</p></li>
+      <li tabindex="0"><img data-full="assets/lg/boss-mire.webp" src="assets/bosses/mire.webp" alt="" loading="lazy"><span>The Mire Mother</span><p class="tip" role="tooltip">Waits at the end of Mirelight Fen.</p></li>
+      <li tabindex="0"><img data-full="assets/lg/boss-cinder.webp" src="assets/bosses/cinder.webp" alt="" loading="lazy"><span>The Cinder Colossus</span><p class="tip" role="tooltip">Waits at the end of Cinderforge.</p></li>
+      <li tabindex="0"><img data-full="assets/lg/boss-dune.webp" src="assets/bosses/dune.webp" alt="" loading="lazy"><span>The Dune Tyrant</span><p class="tip" role="tooltip">Waits at the end of Sunscour Mesa.</p></li>
+      <li tabindex="0"><img data-full="assets/lg/boss-shard.webp" src="assets/bosses/shard.webp" alt="" loading="lazy"><span>The Shard Sovereign</span><p class="tip" role="tooltip">Waits at the end of Shardfall Deep.</p></li>
+      <li tabindex="0"><img data-full="assets/lg/boss-bloom.webp" src="assets/bosses/bloom.webp" alt="" loading="lazy"><span>The Bloom Tyrant</span><p class="tip" role="tooltip">Waits at the end of The Sky Garden.</p></li>
+      <li tabindex="0"><img data-full="assets/lg/boss-admiral.webp" src="assets/bosses/admiral.webp" alt="" loading="lazy"><span>The Drowned Admiral</span><p class="tip" role="tooltip">Waits at the end of Stormwreck Harbor.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="more" aria-labelledby="more-title">
+  <div class="wrap">
+    <div class="more-layout">
+      <figure class="camp">
+        <img data-full="assets/lg/camp.webp" src="assets/camp.webp" alt="A campfire in a forest clearing, one of the stops along the Seven Roads" loading="lazy" width="720" height="900">
+        <figcaption>Campfires, Gambler's Dens, Trading Posts and Relic Altars wait between the battles of every road.</figcaption>
+      </figure>
+      <div class="more-right">
+      <h2 id="more-title">More ways to play</h2>
+      <div class="more-grid">
+        <div><img src="assets/icons/daily.webp" alt="" loading="lazy"><div><h3>Daily Isle</h3><p>One new isle every day, with its own short list of rules that pushes you toward a different way of building.</p></div></div>
+        <div><img src="assets/icons/vows.webp" alt="" loading="lazy"><div><h3>Vows</h3><p>Once you've won a match, swear to play under harder rules. Every vow makes the chest at the end richer.</p></div></div>
+        <div><img src="assets/icons/honors.webp" alt="" loading="lazy"><div><h3>Honors Vault</h3><p>Dozens of honors for the odd things you pull off, each one earnable again on every road.</p></div></div>
+        <div><img src="assets/icons/views.webp" alt="" loading="lazy"><div><h3>Two views</h3><p>Build in a clean top-down view, then turn the isle in 3D to watch the wave come in.</p></div></div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="yours" aria-labelledby="yours-title">
+  <div class="wrap">
+    <h2 id="yours-title">Make the isle yours</h2>
+    <p class="lede lede-wide">Fog Chests at the end of a run and Embers you save up unlock nine backgrounds, nine builder outfits and four soundtracks. They change how the isle looks and sounds, never how it plays.</p>
+    <ul class="bg-row" aria-label="Backgrounds">
+      <li><img data-full="assets/lg/bg0.webp" src="assets/bgs/bg0.webp" alt="" loading="lazy"><span>Moonlit Mist</span></li>
+      <li><img data-full="assets/lg/bg1.webp" src="assets/bgs/bg1.webp" alt="" loading="lazy"><span>Golden Dust</span></li>
+      <li><img data-full="assets/lg/bg2.webp" src="assets/bgs/bg2.webp" alt="" loading="lazy"><span>Deep Sea</span></li>
+      <li><img data-full="assets/lg/bg3.webp" src="assets/bgs/bg3.webp" alt="" loading="lazy"><span>Aurora Night</span></li>
+      <li><img data-full="assets/lg/bg4.webp" src="assets/bgs/bg4.webp" alt="" loading="lazy"><span>Snowfall</span></li>
+      <li><img data-full="assets/lg/bg5.webp" src="assets/bgs/bg5.webp" alt="" loading="lazy"><span>Ember Haze</span></li>
+      <li><img data-full="assets/lg/bg6.webp" src="assets/bgs/bg6.webp" alt="" loading="lazy"><span>Rose Quartz</span></li>
+      <li><img data-full="assets/lg/bg7.webp" src="assets/bgs/bg7.webp" alt="" loading="lazy"><span>Violet Dusk</span></li>
+      <li><img data-full="assets/lg/bg8.webp" src="assets/bgs/bg8.webp" alt="" loading="lazy"><span>Sage Hollow</span></li>
+    </ul>
+    <h3 class="fit-title">Nine builders to dress up</h3>
+    <div class="carousel">
+      <ul class="fit-row" aria-label="Builder outfits" tabindex="0">
+        <li><img data-full="assets/lg/fit-moon.webp" src="assets/outfits/moon.webp" alt="" loading="lazy"><span>Moonveil Knight</span></li>
+        <li><img data-full="assets/lg/fit-sun.webp" src="assets/outfits/sun.webp" alt="" loading="lazy"><span>Sunscour Nomad</span></li>
+        <li><img data-full="assets/lg/fit-storm.webp" src="assets/outfits/storm.webp" alt="" loading="lazy"><span>Storm Captain</span></li>
+        <li><img data-full="assets/lg/fit-mire.webp" src="assets/outfits/mire.webp" alt="" loading="lazy"><span>Mirelight Warden</span></li>
+        <li><img data-full="assets/lg/fit-wright.webp" src="assets/outfits/wright.webp" alt="" loading="lazy"><span>Wright's Red</span></li>
+        <li><img data-full="assets/lg/fit-cinder.webp" src="assets/outfits/cinder.webp" alt="" loading="lazy"><span>Cinderforge Smith</span></li>
+        <li><img data-full="assets/lg/fit-rose.webp" src="assets/outfits/rose.webp" alt="" loading="lazy"><span>Rose Bloom</span></li>
+        <li><img data-full="assets/lg/fit-shard.webp" src="assets/outfits/shard.webp" alt="" loading="lazy"><span>Shardfall Delver</span></li>
+        <li><img data-full="assets/lg/fit-sky.webp" src="assets/outfits/sky.webp" alt="" loading="lazy"><span>Sky Gardener</span></li>
+      </ul>
+    </div>
+    <div class="car-controls">
+      <button class="car-btn" type="button" data-dir="-1" aria-label="Scroll back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+      <div class="car-track" aria-hidden="true"><span class="car-thumb"></span></div>
+      <button class="car-btn" type="button" data-dir="1" aria-label="Scroll on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <h2 id="gallery-title">Screenshots</h2>
+    <div class="carousel">
+    <ul class="shots" aria-label="Screenshots" tabindex="0">
+      <li><img data-full="assets/lg/shot-title.webp" src="assets/shots/shot-title.webp" alt="The title screen: the FogWright logo over a floating isle" loading="lazy" width="540" height="960"></li>
+      <li><img data-full="assets/lg/shot-build.webp" src="assets/shots/shot-build.webp" alt="Building an isle with roads, towers, forest and water" loading="lazy" width="540" height="960"></li>
+      <li><img data-full="assets/lg/shot-wave.webp" src="assets/shots/shot-wave.webp" alt="Towers firing on a wave of enemies" loading="lazy" width="540" height="960"></li>
+      <li><img data-full="assets/lg/shot-3d.webp" src="assets/shots/shot-3d.webp" alt="The isle seen in the 3D view" loading="lazy" width="540" height="960"></li>
+      <li><img data-full="assets/lg/shot-roads.webp" src="assets/shots/shot-roads.webp" alt="The Seven Roads map with its beacons" loading="lazy" width="540" height="960"></li>
+      <li><img data-full="assets/lg/shot-win.webp" src="assets/shots/shot-win.webp" alt="The Triumph card after surviving twenty waves" loading="lazy" width="540" height="960"></li>
+    </ul>
+    </div>
+    <div class="car-controls">
+      <button class="car-btn" type="button" data-dir="-1" aria-label="Scroll back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+      <div class="car-track" aria-hidden="true"><span class="car-thumb"></span></div>
+      <button class="car-btn" type="button" data-dir="1" aria-label="Scroll on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap narrow">
+    <h2 id="faq-title">FAQ</h2>
+    <details>
+      <summary><span class="q-text">Where can I play it?</span><span class="qa">Google Play</span></summary>
+      <p>FogWright is in closed testing on Google Play for Android phones and tablets. It opens to everyone on Google Play soon, and this page will link to it the day it does.</p>
+    </details>
+    <details>
+      <summary><span class="q-text">Do I need to be online?</span><span class="qa">No</span></summary>
+      <p>No. It's a single-player game that runs entirely on your device.</p>
+    </details>
+    <details>
+      <summary><span class="q-text">Are there ads?</span><span class="qa">No</span></summary>
+      <p>No ads, and no analytics or tracking.</p>
+    </details>
+    <details>
+      <summary><span class="q-text">What happens to my data?</span><span class="qa">None is collected</span></summary>
+      <p>Your progress, honors and settings stay on your phone. FogWright collects no personal information. The full <a href="https://jackartisan.com/fogwright-privacy.html">privacy policy</a> has the details.</p>
+    </details>
+    <details>
+      <summary><span class="q-text">How long is a match?</span><span class="qa">About 20–30 minutes</span></summary>
+      <p>Twenty waves, which usually takes 20 to 30 minutes. Speed the waves up to go faster, or take your time and play between bites of dinner.</p>
+    </details>
+    <details>
+      <summary><span class="q-text">How do I send feedback?</span><span class="qa"><a href="feedback.html">The feedback form</a></span></summary>
+      <p>Testers can fill in the short <a href="feedback.html">feedback form</a>. It takes about two minutes and goes straight to Jack.</p>
+    </details>
+    <details>
+      <summary><span class="q-text">Who made it?</span><span class="qa">Jack Artisan</span></summary>
+      <p>FogWright is designed and built by Jack Artisan.</p>
+    </details>
+  </div>
+</section>
+
+<section class="invite-band" id="invite" aria-labelledby="invite-title">
+  <div class="wrap narrow">
+    <div class="invite-card">
+      <img src="assets/icons/lantern.webp" alt="" width="96" height="96" loading="lazy">
+      <div class="invite-body">
+        <h2 id="invite-title">Get Invited</h2>
+        <p>FogWright is in closed testing on Google Play. Leave your Google Play email and we'll send you an invite.</p>
+        <form class="invite-form" id="invite-form" action="https://formsubmit.co/jciallella@gmail.com" method="POST">
+          <label class="sr" for="invite-email">Your Google Play email</label>
+          <input id="invite-email" name="email" type="email" required autocomplete="email" placeholder="you@gmail.com">
+          <input type="hidden" name="_subject" value="FogWright test invite request">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-gold" type="submit">Request an invite</button>
+        </form>
+        <p class="invite-status" id="invite-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <img src="assets/wordmark.webp" alt="FogWright" class="foot-logo" loading="lazy" width="1200" height="598">
+    <div>
+      <p class="foot-links"><a href="https://jackartisan.com/fogwright-privacy.html">Privacy Policy</a><a href="#invite">Get Invited</a><a href="feedback.html">Send Feedback</a><a href="#top">Back to Top</a></p>
+      <p class="fine">&copy; 2026 Jack Artisan. Google Play&trade; is owned by Google LLC.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  // the invite card lights up the first time it scrolls into view
+  const card = document.querySelector('.invite-card');
+  if (card && 'IntersectionObserver' in window) {
+    const seen = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { card.classList.add('lit'); seen.disconnect(); }
+    }, { threshold: 0.4 });
+    seen.observe(card);
+  } else if (card) {
+    card.classList.add('lit');
+  }
+}
+{
+  const form = document.getElementById('invite-form');
+  const status = document.getElementById('invite-status');
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const btn = form.querySelector('button');
+    btn.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/jciallella@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      if (!r.ok) throw new Error();
+      form.reset();
+      status.textContent = 'Thanks! Your request is in. Watch your inbox for the invite.';
+    } catch (e) {
+      status.textContent = "That didn't go through. Please try again in a moment.";
+    }
+    btn.disabled = false;
+  });
+}
+</script>
+<script>
+{
+  // each section title draws its gold rule the first time it comes into view
+  const titles = document.querySelectorAll('.wrap > h2, .play-copy > h2, .more-right > h2, .fb-head h1');
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-titles');
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('shown'); io.unobserve(e.target); }
+    }, { threshold: 0.6 });
+    titles.forEach((t) => { t.classList.add('t-rule'); io.observe(t); });
+  }
+}
+</script>
+<script>
+{
+  // the two galleries: their own gold scroll bar, arrow buttons, and soft fades where there is more to see
+  for (const car of document.querySelectorAll('.carousel')) {
+    const list = car.querySelector('ul');
+    const ctl = car.nextElementSibling;
+    const track = ctl.querySelector('.car-track');
+    const thumb = ctl.querySelector('.car-thumb');
+    const [prev, next] = ctl.querySelectorAll('.car-btn');
+    const step = () => { const li = list.querySelector('li'); return li ? li.getBoundingClientRect().width + parseFloat(getComputedStyle(list).columnGap || 0) : 300; };
+    const update = () => {
+      const max = list.scrollWidth - list.clientWidth;
+      const tw = track.clientWidth;
+      const w = Math.max(48, tw * list.clientWidth / list.scrollWidth);
+      const x = max > 0 ? (list.scrollLeft / max) * (tw - w) : 0;
+      thumb.style.width = w + 'px';
+      thumb.style.transform = 'translateX(' + x + 'px)';
+      car.classList.toggle('more-left', list.scrollLeft > 4);
+      car.classList.toggle('more-right', list.scrollLeft < max - 4);
+      prev.disabled = list.scrollLeft <= 4;
+      next.disabled = list.scrollLeft >= max - 4;
+      ctl.hidden = max <= 4;
+    };
+    list.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(list);
+    for (const b of [prev, next]) b.addEventListener('click', () => list.scrollBy({ left: step() * Number(b.dataset.dir), behavior: 'smooth' }));
+    list.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); list.scrollBy({ left: step() * (e.key === 'ArrowRight' ? 1 : -1), behavior: 'smooth' }); }
+    });
+    // drag the thumb, or tap the track to jump there
+    let drag = null;
+    const toScroll = (clientX) => {
+      const r = track.getBoundingClientRect();
+      const w = thumb.getBoundingClientRect().width;
+      const f = Math.min(1, Math.max(0, (clientX - r.left - (drag ? drag.off : w / 2)) / (r.width - w)));
+      list.scrollLeft = f * (list.scrollWidth - list.clientWidth);
+    };
+    thumb.addEventListener('pointerdown', (e) => { e.preventDefault(); drag = { off: e.clientX - thumb.getBoundingClientRect().left }; thumb.setPointerCapture(e.pointerId); list.style.scrollSnapType = 'none'; list.style.scrollBehavior = 'auto'; ctl.classList.add('dragging'); });
+    thumb.addEventListener('pointermove', (e) => { if (drag) toScroll(e.clientX); });
+    const end = () => { if (!drag) return; drag = null; list.style.scrollSnapType = ''; list.style.scrollBehavior = ''; ctl.classList.remove('dragging'); };
+    thumb.addEventListener('pointerup', end);
+    thumb.addEventListener('pointercancel', end);
+    track.addEventListener('pointerdown', (e) => {
+      if (e.target === thumb) return;
+      const r = track.getBoundingClientRect();
+      const f = (e.clientX - r.left) / r.width;
+      list.scrollTo({ left: f * (list.scrollWidth - list.clientWidth), behavior: 'smooth' });
+    });
+    update();
+  }
+}
+</script>
+<script>
+{
+  // tap any picture for a big view; arrows step through the others in the same row
+  const pics = [...document.querySelectorAll('img[data-full]')];
+  const groupOf = (img) => img.closest('ul, figure');
+  const nameOf = (img) => {
+    const li = img.closest('li, figure');
+    const t = li && li.querySelector('h3, span:not(.tip), figcaption');
+    return (t && t.textContent.trim()) || img.alt || '';
+  };
+  let box = null, list = [], at = 0, lastFocus = null;
+  const icon = (d) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
+  function build() {
+    box = document.createElement('div');
+    box.className = 'lb';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Picture viewer');
+    box.innerHTML = '<p class="lb-count"></p><figure><img alt=""><figcaption></figcaption></figure>' +
+      '<button class="lb-btn lb-close" type="button" aria-label="Close">' + icon('M6 6l12 12M18 6 6 18') + '</button>' +
+      '<button class="lb-btn lb-prev" type="button" aria-label="Previous picture">' + icon('M14.5 5.5 8 12l6.5 6.5') + '</button>' +
+      '<button class="lb-btn lb-next" type="button" aria-label="Next picture">' + icon('M9.5 5.5 16 12l-6.5 6.5') + '</button>';
+    document.body.appendChild(box);
+    box.addEventListener('click', (e) => { if (e.target === box || e.target.tagName === 'FIGURE') close(); });
+    box.querySelector('.lb-close').addEventListener('click', close);
+    box.querySelector('.lb-prev').addEventListener('click', () => show(at - 1));
+    box.querySelector('.lb-next').addEventListener('click', () => show(at + 1));
+  }
+  function show(i) {
+    at = (i + list.length) % list.length;
+    const src = list[at];
+    const img = box.querySelector('img');
+    img.src = src.dataset.full;
+    img.alt = src.alt || nameOf(src);
+    img.classList.toggle('cutout', /enemy-|boss-|kit-|fit-/.test(src.dataset.full));
+    box.querySelector('figcaption').textContent = nameOf(src);
+    const many = list.length > 1;
+    box.querySelector('.lb-count').textContent = many ? (at + 1) + ' of ' + list.length : '';
+    box.querySelector('.lb-prev').hidden = !many;
+    box.querySelector('.lb-next').hidden = !many;
+  }
+  function open(img) {
+    if (!box) build();
+    lastFocus = document.activeElement;
+    list = pics.filter((p) => groupOf(p) === groupOf(img));
+    show(list.indexOf(img));
+    box.hidden = false;
+    requestAnimationFrame(() => box.classList.add('open'));
+    document.body.style.overflow = 'hidden';
+    box.querySelector('.lb-close').focus();
+  }
+  function close() {
+    box.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(() => { box.hidden = true; }, 200);
+    if (lastFocus) lastFocus.focus();
+  }
+  for (const p of pics) {
+    p.tabIndex = 0;
+    p.setAttribute('role', 'button');
+    p.setAttribute('aria-label', 'View ' + (nameOf(p) || 'picture') + ' larger');
+    p.addEventListener('click', () => open(p));
+    p.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(p); } });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (!box || box.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight' && list.length > 1) show(at + 1);
+    if (e.key === 'ArrowLeft' && list.length > 1) show(at - 1);
+  });
+}
+</script>
+</body>
+</html>
