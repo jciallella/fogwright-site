@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=1201">
+<link rel="stylesheet" href="style.css?v=20261201b">
 </head>
 <body>
 
@@ -529,7 +529,7 @@
   const frame = fig && fig.querySelector('.stops-frame');
   const slides = frame ? [...frame.querySelectorAll('img')] : [];
   if (slides.length > 1) {
-    const HOLD = 5200;
+    const HOLD = 6500;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let at = 0, stopped = still, seen = true, t0 = 0, spent = 0, raf = 0;
     fig.classList.add('live');

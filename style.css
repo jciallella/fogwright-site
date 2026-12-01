@@ -258,8 +258,8 @@ section { padding: 64px 0; position: relative; }
 /* the stops slideshow (builds itself when the frame holds more than one picture) */
 .stops-frame { position: relative; border-radius: 22px; }
 .stops.live .stops-frame { aspect-ratio: 4 / 5; overflow: hidden; cursor: pointer; border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5); outline-offset: 6px; }
-.stops.live .stops-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; box-shadow: none; opacity: 0; transform: scale(1.04); transition: opacity 0.9s ease, transform 6s ease-out; }
-.stops.live .stops-frame img.on { opacity: 1; transform: scale(1); }
+.stops.live .stops-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; box-shadow: none; opacity: 0; transition: opacity 1.8s ease-in-out; }
+.stops.live .stops-frame img.on { opacity: 1; }
 .stops-name { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 60px 26px 22px; font: 400 24px/1.2 var(--display); color: #fff; text-align: left; background: linear-gradient(to top, rgba(8, 12, 22, 0.82), transparent); pointer-events: none; }
 .stops-state { position: absolute; top: 18px; right: 18px; width: 38px; height: 38px; border-radius: 50%; background: rgba(8, 12, 22, 0.6); border: 1px solid rgba(243, 195, 91, 0.45); opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }
 .stops-state::before, .stops-state::after { content: ""; position: absolute; top: 12px; width: 4px; height: 13px; border-radius: 1px; background: var(--gold); }
