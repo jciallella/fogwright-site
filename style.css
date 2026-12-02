@@ -198,6 +198,16 @@ section { padding: 64px 0; position: relative; }
 .rules-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; padding: 40px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .rule { display: grid; grid-template-columns: 64px minmax(0, 252px); gap: 16px; align-items: center; justify-content: center; }
 .rule img { width: 64px; height: 112px; object-fit: contain; }
+/* the three cards of each stack fan out a little when the row is hovered */
+.stack { position: relative; display: block; width: 64px; height: 112px; }
+.stack img { position: absolute; width: 56px; height: 56px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45)); transition: transform 0.45s cubic-bezier(0.34, 1.45, 0.5, 1); }
+.stack img:nth-child(1) { top: 0; left: 6px; }
+.stack img:nth-child(2) { top: 28px; left: 0; }
+.stack img:nth-child(3) { top: 56px; left: 4px; }
+.rule:hover .stack img:nth-child(1), .rule:focus-within .stack img:nth-child(1) { transform: translate(-12px, -6px) rotate(-9deg); }
+.rule:hover .stack img:nth-child(2), .rule:focus-within .stack img:nth-child(2) { transform: translate(12px, -1px) rotate(7deg); transition-delay: 0.04s; }
+.rule:hover .stack img:nth-child(3), .rule:focus-within .stack img:nth-child(3) { transform: translate(-2px, 6px) rotate(-2deg); transition-delay: 0.08s; }
+@media (prefers-reduced-motion: reduce) { .stack img { transition: none; } }
 .more-grid img { width: 96px; height: 96px; object-fit: contain; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45)); }
 .rule p { color: var(--muted); margin: 0; }
 
