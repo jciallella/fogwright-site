@@ -495,7 +495,8 @@
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(data)
       });
-      if (!r.ok) throw new Error();
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || '');
       if (window.gtag) gtag('event', 'feedback_sent');
       showThanks();
     } catch (e) {
